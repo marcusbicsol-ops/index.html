@@ -2339,6 +2339,7 @@ body.theme-dark .gamification-header-bar{background:linear-gradient(135deg,rgba(
         <button type="button" class="auth-tab-btn" data-feed-tab="farm">🌾 Nông Trại</button>
         <button type="button" class="auth-tab-btn" data-feed-tab="tower">🏯 Tháp</button>
         <button type="button" class="auth-tab-btn" data-feed-tab="vechai">♻️ Ve Chai</button>
+        <button type="button" class="auth-tab-btn" data-feed-tab="tamquoc">⚔️ Danh Tướng</button>
       </div>
 
       <div class="feed-stream-list" id="activity-feed-list"></div>
@@ -2348,6 +2349,7 @@ body.theme-dark .gamification-header-bar{background:linear-gradient(135deg,rgba(
       <div class="feed-stream-list" id="farm-feed-list" style="display:none;"></div>
       <div class="feed-stream-list" id="tower-feed-list" style="display:none;"></div>
       <div class="feed-stream-list" id="vechai-feed-list" style="display:none;"></div>
+      <div class="feed-stream-list" id="tamquoc-feed-list" style="display:none;"></div>
     </div>
   </section>
 
@@ -2775,7 +2777,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261210z"; /* + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261211a"; /* + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -10353,6 +10355,11 @@ function renderVechaiFeed() {
   renderClassFeedInto("vechai-feed-list", "classVechaiFeeds", "Chưa ai lụm được đồ gì… Vào tab ♻️ Ve Chai đẩy xe đi lụm nào!");
 }
 
+/* [11/12] Bảng Tin mục ⚔️ Danh Tướng (Trúc Lâm Tam Quốc) — tin do SERVER đăng */
+function renderTamquocFeed() {
+  renderClassFeedInto("tamquoc-feed-list", "classTamquocFeeds", "Chưa có chiến báo nào… Vào ⚔️ Tam Quốc chiêu mộ danh tướng và xuất chinh nhé!");
+}
+
 function renderCardFeed() {
   renderClassFeedInto("card-feed-list", "classCardFeeds", "Chưa có lượt dùng thẻ bài nào trong lớp.");
 }
@@ -15177,7 +15184,7 @@ window.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const tab = btn.dataset.feedTab;
       document.querySelectorAll("#feed-subtabs [data-feed-tab]").forEach(b => b.classList.toggle("active", b === btn));
-      const panelByTab = { general: "activity-feed-list", steal: "steal-feed-list", gift: "gift-feed-list", card: "card-feed-list", farm: "farm-feed-list", tower: "tower-feed-list", vechai: "vechai-feed-list" };
+      const panelByTab = { general: "activity-feed-list", steal: "steal-feed-list", gift: "gift-feed-list", card: "card-feed-list", farm: "farm-feed-list", tower: "tower-feed-list", vechai: "vechai-feed-list", tamquoc: "tamquoc-feed-list" };
       Object.entries(panelByTab).forEach(([t, elId]) => {
         const el = document.getElementById(elId);
         if (el) el.style.display = (t === tab) ? "" : "none";
@@ -15188,6 +15195,7 @@ window.addEventListener("DOMContentLoaded", () => {
       else if (tab === "farm") renderFarmFeed();
       else if (tab === "tower") renderTowerFeed();
       else if (tab === "vechai") renderVechaiFeed();
+      else if (tab === "tamquoc") renderTamquocFeed();
       else renderActivityFeed();
     });
   });
@@ -19471,7 +19479,7 @@ window.addEventListener("DOMContentLoaded", () => {
      (3) chỉ tải tin của ĐÚNG lớp đang học khi mở tab Bảng Tin (và ~45 giây/lần khi đang mở tab). -->
 <script>
 (function(){
-  var KIND={classFeeds:"general",classStealFeeds:"steal",classGiftFeeds:"gift",classCardFeeds:"card",classFarmFeeds:"farm",classTowerFeeds:"tower",classVechaiFeeds:"vechai"},STORE={}; /* tower: chỉ server đăng (Tháp Luyện Ngục) */
+  var KIND={classFeeds:"general",classStealFeeds:"steal",classGiftFeeds:"gift",classCardFeeds:"card",classFarmFeeds:"farm",classTowerFeeds:"tower",classVechaiFeeds:"vechai",classTamquocFeeds:"tamquoc"},STORE={}; /* tower: chỉ server đăng (Tháp Luyện Ngục) */
   Object.keys(KIND).forEach(function(s){STORE[KIND[s]]=s;});
   /* (1) tin không còn nằm trong khối cấu hình dùng chung */
   try{for(var i=SHARED_FIELDS.length-1;i>=0;i--)if(KIND[SHARED_FIELDS[i]])SHARED_FIELDS.splice(i,1);}catch(e){}
@@ -19494,7 +19502,7 @@ window.addEventListener("DOMContentLoaded", () => {
   wrap("addOrMergeFeedLog","classFeeds",2);
   wrap("addFarmFeedLog","classFarmFeeds",6);
   /* (3) tải tin của lớp đang học */
-  function renderAllFeeds(){["renderActivityFeed","renderStealFeed","renderGiftFeed","renderCardFeed","renderFarmFeed","renderTowerFeed","renderVechaiFeed"].forEach(function(f){try{if(typeof window[f]==="function")window[f]();}catch(e){}});}
+  function renderAllFeeds(){["renderActivityFeed","renderStealFeed","renderGiftFeed","renderCardFeed","renderFarmFeed","renderTowerFeed","renderVechaiFeed","renderTamquocFeed"].forEach(function(f){try{if(typeof window[f]==="function")window[f]();}catch(e){}});}
   function load(force){var c=state&&state.currentClassName;if(!c||!state.username||loading)return;if(!force&&Date.now()-lastLoad<8000)return;loading=true;lastLoad=Date.now();
     rpc("feed_get_p",{p_class:c,p_since:since[c]||0}).then(function(r){loading=false;if(!r||!r.ok)return;var by={};
       (r.items||[]).forEach(function(x){var s=STORE[x.k];if(s&&x.e&&x.e.id)(by[s]=by[s]||[]).push(x.e);});
@@ -20424,7 +20432,7 @@ window.addEventListener("DOMContentLoaded", () => {
   window.vcInv=function(){return(st.d&&st.d.inv)||null;};
 })();
 </script>
-<!-- TAMQUOC:STYLE (v5 · 10/12/2026) — ⚔️ Trúc Lâm Tam Quốc: đấu tướng + ✨ tuyệt kỹ + hiệu ứng trận v3 + ⚡ hợp kích + tự chiêu mộ từ đầu. Cần sql_RIENG_tam_quoc_v4_khong_tang_tuong.sql (hoặc sql_TONG_v23). -->
+<!-- TAMQUOC:STYLE (v5 · 10/12/2026) — ⚔️ Trúc Lâm Tam Quốc: đấu tướng + ✨ tuyệt kỹ + hiệu ứng trận v3 + ⚡ hợp kích + tự chiêu mộ từ đầu. Cần sql_RIENG_tam_quoc_v5_ban_tin.sql (hoặc sql_TONG_v24). -->
 <style id="tq-style">
 /* ===================== ⚔️ TRÚC LÂM TAM QUỐC ===================== */
 #tq-root{--gd:#ffd86b;--ink:#f4ecff;--soft:#c9bdf0;--glass:rgba(30,18,66,.62);--line:rgba(214,190,255,.26);
@@ -21803,7 +21811,7 @@ html body #view-feed .feed-item.fx-new{box-shadow:inset 3px 0 0 rgba(var(--c),1)
 html body #view-feed .feed-item.fx-new::after{content:"MỚI";position:absolute;top:-7px;right:12px;font-size:9px;font-weight:900;letter-spacing:.5px;color:#3a1500;background:linear-gradient(90deg,#ffe38a,#ff9f1c);padding:2px 7px;border-radius:999px;animation:fxNew 1.2s ease-in-out infinite}
 @keyframes fxNew{50%{transform:scale(1.12)}}
 html body #view-feed .feed-item.k-steal{--c:255,90,80}html body #view-feed .feed-item.k-gift{--c:255,110,190}html body #view-feed .feed-item.k-card{--c:180,120,255}html body #view-feed .feed-item.k-farm{--c:90,230,130}
-html body #view-feed .feed-item.k-tower{--c:255,150,60}html body #view-feed .feed-item.k-vechai{--c:60,220,210}html body #view-feed .feed-item.k-boss{--c:255,70,120}html body #view-feed .feed-item.k-up{--c:90,200,255}
+html body #view-feed .feed-item.k-tower{--c:255,150,60}html body #view-feed .feed-item.k-vechai{--c:60,220,210}html body #view-feed .feed-item.k-tq{--c:255,196,70}html body #view-feed .feed-item.k-boss{--c:255,70,120}html body #view-feed .feed-item.k-up{--c:90,200,255}
 html body #view-feed .feed-stream-list>div:not(.feed-item){color:#cfc4f5!important;background:rgba(255,255,255,.05);border-radius:18px;border:1px dashed rgba(255,255,255,.2)}
 @media (max-width:480px){html body #view-feed>div{padding:16px 12px!important;border-radius:22px!important}html body #view-feed>div>div:first-child h3{font-size:18px}
   html body #view-feed .feed-item{flex-wrap:wrap;font-size:13px;gap:10px}html body #view-feed .feed-item .f-time{margin-left:50px}
@@ -21828,7 +21836,7 @@ html body #view-feed .feed-stream-list>div:not(.feed-item){color:#cfc4f5!importa
     sc.innerHTML=h;land.insertBefore(sc,land.firstChild);}
   /* ---------- 📢 bảng tin ---------- */
   var KIND=[[/^(🐾)/,'k-steal'],[/^(🎁)/,'k-gift'],[/^(🃏|🎴)/,'k-card'],[/^(🌾|🧺|💧|🌱|🐛|🌽)/,'k-farm'],[/^(🏯)/,'k-tower'],[/^(♻️|🗑️|🛻|🚚)/,'k-vechai'],[/^(🐉|⚔️|💀)/,'k-boss'],[/^(⬆️|🎉|🆙|🌟)/,'k-up']];
-  var LISTK={'steal-feed-list':'k-steal','gift-feed-list':'k-gift','card-feed-list':'k-card','farm-feed-list':'k-farm','tower-feed-list':'k-tower','vechai-feed-list':'k-vechai'};
+  var LISTK={'steal-feed-list':'k-steal','gift-feed-list':'k-gift','card-feed-list':'k-card','farm-feed-list':'k-farm','tower-feed-list':'k-tower','vechai-feed-list':'k-vechai','tamquoc-feed-list':'k-tq'};
   var EM=/^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍(?:\p{Extended_Pictographic})️?|\p{Emoji_Modifier})*)\s*/u;
   function deco(list){var items=list.querySelectorAll('.feed-item:not([data-fx])');for(var i=0;i<items.length;i++){var it=items[i];it.setAttribute('data-fx','1');it.style.setProperty('--i',Math.min(i,12));
       var sp=it.firstElementChild,ic='📢';if(sp&&!sp.classList.contains('f-time')){var fc=sp.firstChild;if(fc&&fc.nodeType===3){var m=fc.nodeValue.match(EM);if(m){ic=m[1];fc.nodeValue=fc.nodeValue.slice(m[0].length);}}}
