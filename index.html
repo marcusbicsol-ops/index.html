@@ -2777,7 +2777,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261211a"; /* + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261211b"; /* + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -4443,6 +4443,8 @@ async function rebaselineFromServerQuiet_() {
    (và đã cập nhật baseline). Có timeout 20s để không bao giờ kẹt hàng đợi. */
 let _saveInFlight_ = null;
 let _saveQueued_ = false;
+let _saveDoneSeq_ = 0;
+let _syncFromPushCore_ = false; /* FIX 11/12: tăng mỗi khi 1 lượt save_progress có phản hồi — poll/refresh dùng để biết có lượt lưu chen vào hay không */
 function doPushProgressNow_() {
   if (_saveInFlight_) {
     _saveQueued_ = true;
@@ -4470,7 +4472,8 @@ function doPushProgressCore_() {
      đi theo cơ chế cộng dồn chênh lệch như bình thường. */
   if (!hasTrustedServerBaseline_()) {
     const _guardStartedAt_ = _progressSyncTimerSetAt;
-    return syncProgressFromServer().then(r => {
+    _syncFromPushCore_ = true;
+    return syncProgressFromServer().finally(() => { _syncFromPushCore_ = false; }).then(r => {
       if (!hasTrustedServerBaseline_()) scheduleBaselineRetry_(); // get_progress lỗi -> tự thử lại, không đợi poll
       if (hasTrustedServerBaseline_()) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -4533,6 +4536,7 @@ function doPushProgressCore_() {
        decorations, totalXp, badgeCharmBonus, unlockedBadges) -> đồng bộ
        lại state cục bộ + baseline theo đúng bản đó, để lần lưu kế tiếp
        tính delta đúng, không bị lệch dần. */
+    _saveDoneSeq_++;
     if (res && res.ok && state.gamification && state.username === _sentUser_) {
       /* Số server trả về + phần thay đổi cục bộ phát sinh SAU lúc gửi (nếu có). */
       const _keepLocal_ = (serverVal, sentVal, localVal) =>
@@ -4669,7 +4673,11 @@ function saveStateImmediate() {
    thật trên server. */
 async function syncProgressFromServer() {
   if (!state.username) return { ok: true };
+  const _syncUser_ = state.username, _syncSeq_ = _saveDoneSeq_;
   const res = await callServer("get_progress", { username: state.username });
+  /* FIX 11/12: đã có baseline tin cậy mà trong lúc chờ lại có thay đổi cục bộ / lượt lưu chen vào -> KHÔNG ghi đè (mất Trúc). */
+  if (state.username !== _syncUser_) return { ok: false, error: "user_changed" };
+  if (res && res.ok && res.found && hasTrustedServerBaseline_() && (_saveInFlight_ || _saveDoneSeq_ !== _syncSeq_ || (isSavePending() && !_syncFromPushCore_))) return { ok: true };
   if (res && res.ok === false && res.error === "account_not_found") {
     /* FIX: tài khoản không (còn) tồn tại trên server (vd: đã bị xoá,
        hoặc DB vừa được rebuild/reset) — KHÁC với "tài khoản mới chưa
@@ -5577,8 +5585,11 @@ async function pollLiveUpdates() {
    nếu đang có thay đổi cục bộ chưa kịp đẩy lên máy chủ (pending debounce),
    để tránh đè dữ liệu mới nhập bằng bản cũ hơn do độ trễ mạng. */
 async function pollOwnProgressFromServer() {
-  if (!state.username || isSavePending()) return;
+  if (!state.username || isSavePending() || _saveInFlight_) return;
+  const _pollUser_ = state.username, _pollSeq_ = _saveDoneSeq_;
   const res = await callServer("get_progress", { username: state.username });
+  /* FIX 11/12: trong lúc chờ có lượt lưu chen vào (đã xong hoặc đang bay) / đổi tài khoản -> bản này đã cũ, bỏ qua. */
+  if (state.username !== _pollUser_ || _saveInFlight_ || _saveDoneSeq_ !== _pollSeq_) return;
   /* FIX (Trúc "lãi/lỗ hiện thông báo xong vài giây sau tự tụt về số cũ"):
      guard _progressSyncTimer ở dòng trên chỉ được kiểm tra TRƯỚC khi gửi
      request get_progress này. Nhưng request là bất đồng bộ, có thể mất
@@ -7362,18 +7373,72 @@ function renderReincarnationModal() {
    để không làm hỏng tính năng khi mất mạng. Không đụng tới bất kỳ hành
    động tiêu Trúc nào khác (cho ăn, mua đồ, minigame...) nên không ảnh
    hưởng trải nghiệm bấm liên tục của các tính năng đó. */
-async function refreshBambooBeforeCriticalSpend_() {
-  if (!state.username || isSavePending()) return;
-  try {
-    const res = await callServer("get_progress", { username: state.username });
-    if (res && res.ok && res.found && res.progress) {
-      applyProgressToState(res.progress);
-      sanitizeState(state);
-      state.studentProgress[state.username] = captureCurrentProgress();
-      captureServerBaseline_();
+/* FIX 11/12 (Trúc "nhảy số": 309 -> 9 -> 309, chiêu mộ xong một lúc sau mới tụt):
+   Các tính năng chạy trên SERVER (Nông Trại, Boss, Tháp, Ve Chai, Thẻ Bài, Tam Quốc...) cộng/trừ Trúc thẳng
+   trên máy chủ, rồi gọi hàm này để kéo số Trúc mới về. Bản cũ BỎ QUA luôn nếu lúc đó máy đang có 1 lượt lưu
+   tiến trình chờ gửi (rất hay gặp: vừa ghi Bảng Tin / vừa làm bài...) => màn hình giữ số CŨ cho tới lượt poll sau.
+   Bản cũ còn 1 lỗ hổng MẤT TRÚC THẬT: không kiểm tra lại sau khi chờ get_progress — nếu đúng lúc đó học sinh vừa
+   được cộng/trừ Trúc cục bộ thì bản server cũ ghi đè lên và chốt luôn baseline => khoản đó mất vĩnh viễn.
+   Bản mới:
+     • Đang có thay đổi cục bộ chờ lưu / đang lưu -> LƯU NGAY. Phản hồi save_progress chứa số Trúc mới nhất của
+       server (đã gồm khoản server vừa cộng/trừ) + giữ nguyên phần thay đổi cục bộ phát sinh sau đó => số đúng ngay.
+     • Không có gì chờ lưu -> get_progress; nếu trong lúc chờ có thay đổi cục bộ / có lượt lưu chen vào thì
+       BỎ kết quả cũ đó và làm lại (tối đa 4 vòng), tuyệt đối không ghi đè lên thay đổi chưa lưu.
+     • Nhiều nơi gọi cùng lúc thì dùng chung 1 lượt. */
+let _pouchRefreshP_ = null;
+function refreshBambooBeforeCriticalSpend_() {
+  if (!state.username) return Promise.resolve();
+  if (_pouchRefreshP_) return _pouchRefreshP_;
+  _pouchRefreshP_ = (async () => {
+    try {
+      for (let i = 0; i < 4; i++) {
+        const u0 = state.username;
+        if (!u0) return;
+        if (isSavePending() || _saveInFlight_) {
+          try { await pushProgressToServerNow(); } catch (e) {}
+          for (let k = 0; k < 3 && _saveInFlight_; k++) { try { await _saveInFlight_; } catch (e) {} }
+          if (state.username !== u0) return;
+          if (!isSavePending() && !_saveInFlight_) return; // phản hồi save_progress đã đưa số Trúc về khớp server
+          continue;
+        }
+        const b0 = _serverBaselinePouch, q0 = _saveDoneSeq_;
+        const res = await callServer("get_progress", { username: u0 });
+        if (state.username !== u0) return;
+        if (isSavePending() || _saveInFlight_ || _serverBaselinePouch !== b0 || _saveDoneSeq_ !== q0) continue; // có thay đổi chen vào -> làm lại
+        if (res && res.ok && res.found && res.progress) {
+          applyProgressToState(res.progress);
+          sanitizeState(state);
+          state.studentProgress[state.username] = captureCurrentProgress();
+          captureServerBaseline_();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+        return;
+      }
+    } catch (e) {
+      console.warn("refreshBambooBeforeCriticalSpend_: không xác nhận lại được số Trúc với máy chủ (có thể do mất mạng), tạm dùng số cục bộ.", e);
     }
-  } catch (e) {
-    console.warn("refreshBambooBeforeCriticalSpend_: không xác nhận lại được số Trúc với máy chủ (có thể do mất mạng), tạm dùng số cục bộ.", e);
+  })();
+  _pouchRefreshP_.then(() => {
+    _pouchRefreshP_ = null;
+    try { if (typeof updateGamificationUI === "function") updateGamificationUI(); } catch (e) {}
+  }, () => { _pouchRefreshP_ = null; });
+  return _pouchRefreshP_;
+}
+
+/* FIX 11/12: khi server trả về số Trúc/XP MỚI NHẤT của chính mình (giáo viên tự cộng cho tài khoản đang đăng nhập...):
+   giữ nguyên phần thay đổi cục bộ chưa lưu và dời baseline theo, để lượt lưu kế tiếp KHÔNG cộng/trừ lần 2. */
+function applyServerPouchXp_(pouch, xp) {
+  const g = state.gamification;
+  if (!g) return;
+  if (typeof pouch === "number" && Number.isFinite(pouch)) {
+    const unsent = (hasTrustedServerBaseline_() && Number.isFinite(g.bambooPouch)) ? (g.bambooPouch - _serverBaselinePouch) : 0;
+    g.bambooPouch = pouch + unsent;
+    if (hasTrustedServerBaseline_()) _serverBaselinePouch = pouch;
+  }
+  if (typeof xp === "number" && Number.isFinite(xp)) {
+    const unsentXp = (hasTrustedServerBaseline_() && typeof _serverBaselineXp === "number" && Number.isFinite(g.totalXp)) ? (g.totalXp - _serverBaselineXp) : 0;
+    g.totalXp = xp + unsentXp;
+    if (hasTrustedServerBaseline_()) _serverBaselineXp = xp;
   }
 }
 
@@ -13505,7 +13570,7 @@ function initTeacherCMSHandlers() {
     /* Nếu giáo viên vô tình chọn đúng tài khoản đang đăng nhập trên máy
        này thì cập nhật luôn UI tại chỗ cho khớp. */
     if (state.username && state.username.toLowerCase() === username.toLowerCase()) {
-      state.gamification.bambooPouch = res.bambooPouch;
+      applyServerPouchXp_(res.bambooPouch, null); /* FIX 11/12: không để lượt lưu sau cộng/trừ lần 2 */
       saveState();
       updateGamificationUI();
     }
@@ -13574,7 +13639,8 @@ function initTeacherCMSHandlers() {
 
     if (state.username && state.username.toLowerCase() === username.toLowerCase()) {
       state.gamification.unlockedBadges = res.unlockedBadges;
-      state.gamification.totalXp = res.totalXp;
+      if (Array.isArray(res.unlockedBadges)) _serverBaselineBadges = res.unlockedBadges.slice();
+      applyServerPouchXp_(null, res.totalXp); /* FIX 11/12: không để lượt lưu sau cộng XP lần 2 */
       saveState();
       updateGamificationUI();
     }
@@ -16654,7 +16720,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   /* ---- tiện ích hệ thống ---- */
   async function refreshPouch(){
-    try{ if(typeof pollOwnProgressFromServer==="function") await pollOwnProgressFromServer(); }catch(e){}
+    /* FIX 11/12: poll thường bị BỎ QUA khi đang có lượt lưu chờ -> số Trúc không cập nhật. Dùng bản đồng bộ chắc chắn. */
+    try{ if(typeof refreshBambooBeforeCriticalSpend_==="function") await refreshBambooBeforeCriticalSpend_(); else if(typeof pollOwnProgressFromServer==="function") await pollOwnProgressFromServer(); }catch(e){}
     try{ if(typeof updateGamificationUI==="function") updateGamificationUI(); }catch(e){}
   }
   function feed(t){ try{ if(typeof addCardFeedLog==="function") addCardFeedLog(t); else if(typeof addActivityLog==="function") addActivityLog(t); }catch(e){} }
@@ -19158,7 +19225,7 @@ window.addEventListener("DOMContentLoaded", () => {
     call("boss_start_p",{p_lv:lv,p_charms:ch}).then(function(r){st.busy=false;
       if(!r||!r.ok){var m={no_runs:"Hôm nay bạn đã hết lượt",boss_over:"Boss đã bị hạ / bỏ trốn",no_boss:"Chưa có boss tuần này",no_bamboo:"Không đủ Trúc để mua bùa"};toast(m[r&&r.error]||"Không vào trận được");load(true);return;}
       st.d.dayRuns=r.dayRuns;var s=r.snap,a=animalInfo(s.aid,null);
-      if(r.cost>0){try{state.gamification.bambooPouch=Math.max(0,(state.gamification.bambooPouch||0)-r.cost);}catch(e){}refreshPouch();}
+      if(r.cost>0){refreshPouch();} /* FIX 11/12: KHÔNG tự trừ Trúc trên máy (server đã trừ) — trừ 2 nơi sẽ bị lượt lưu sau trừ thêm lần nữa */
       R={bossI:st.d.boss,bi:st.d.boss,fe:st.d.e,rnd:st.d.rnd|0,snap:s,sk:s.sk||null,h0:s.h0,a:a,W:W,deck:shuf(W.slice()),di:0,seq:"",seed:+s.seed||0,p2:!!s.p2,ch:s.ch||"",prev:bossSim("",s.sk||null,s.h0,s.slv|0,!!s.skh,!!s.xp,+s.seed||0,!!s.p2),slv:s.slv|0,skh:!!s.skh,xp:!!s.xp,star:s.star|0,limit:r.sec||90,used:0,last:0,paused:true,
         mult:(+s.em)*(+s.lm)*(+s.bm)*(+s.bu||1)*(r.shield?(s.tn?0.75:0.5):1),shield:!!r.shield,hp:st.d.hp,hpMax:st.d.hpMax,gs:st.d.gs|0,gsMax:st.d.gsMax|0,gsCan:!!st.d.gsCan,gsPct:+((st.d.gsCfg||{}).pct)||40,gsTrig:+((st.d.gsCfg||{}).trig)||20,eye:0,q:null,lock:true,done:false,best:0,okN:0};
       openBattle();}).catch(function(){st.busy=false;toast("Lỗi mạng");});}
@@ -19428,7 +19495,7 @@ window.addEventListener("DOMContentLoaded", () => {
     call("tower_start_p",{p_lv:myLevel(),p_start:start,p_charms:ch}).then(function(r){st.busy=false;
       if(!r||!r.ok){var m={no_runs:"Hôm nay bạn đã hết 3 lượt leo tháp",bad_start:"Mốc bắt đầu không hợp lệ",no_bamboo:"Không đủ Trúc để mua bùa"};toast(m[r&&r.error]||"Không vào tháp được");loadTower(true);return;}
       st.t.dayRuns=r.dayRuns;var s=r.snap,a=animalInfo(s.aid,null);
-      if(r.cost>0){try{state.gamification.bambooPouch=Math.max(0,(state.gamification.bambooPouch||0)-r.cost);}catch(e){}refreshPouch();}
+      if(r.cost>0){refreshPouch();} /* FIX 11/12: KHÔNG tự trừ Trúc trên máy (server đã trừ) — trừ 2 nơi sẽ bị lượt lưu sau trừ thêm lần nữa */
       var o={sk:s.sk||null,h0:+s.h0,slv:s.slv|0,se:(s.se==null?-1:+s.se),xp:!!s.xp,seed:+s.seed||0,start:+s.start,cap:+s.cap,el:+s.el,tm:+s.tm,base:+s.base};
       var hp=thp(o.start);
       R={tw:true,o:o,fl:o.start,bi:BIDX[floorEl(o.start)],fe:floorEl(o.start),snap:s,sk:o.sk,h0:o.h0,a:a,W:W,deck:shuf(W.slice()),di:0,seq:"",seed:o.seed,p2:false,ch:s.ch||"",prev:towerSim("",o),slv:o.slv,skh:false,xp:o.xp,star:s.star|0,
