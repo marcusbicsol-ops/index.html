@@ -19725,6 +19725,11 @@ window.addEventListener("DOMContentLoaded", () => {
     b.innerHTML=own.map(function(i){var x=TWR[i];return x?'<span class="'+(x.r?'r':'')+'" title="'+esc(x.n+': '+x.d)+'">'+x.i+'</span>':'';}).join("")+(R.prev.shield>0?'<em>🛡️×'+R.prev.shield+'</em>':'');}
   function twPending(){var c=0;(R.prev.buys||[]).forEach(function(i){c+=i>=8?TWP[1]:TWP[0];});return c;}
   function twPick(cb){var o=R.prev.offers[(R.picks||"").length];if(!o){cb();return;}var host=$("bt-in");if(!host){cb();return;}
+    /* FIX 11/12: đã sở hữu đủ 11 bảo vật ⇒ không còn gì để chọn (trước đây hiện bảng trống, không có nút ⇒ kẹt cả lượt).
+       Tự ghi "-" (bỏ qua) — server tower_sim2 vẫn đọc 1 ký tự cho lượt chọn này, nên kết quả khớp. */
+    if(!o.o||!o.o.length){R.picks=(R.picks||"")+"-";R.prev=towerSim(R.seq,R.o,R.picks);twRelBar();
+      toast(o.t==="m"?"🧙 Thương nhân hết hàng — bạn đã có đủ bảo vật!":"🎁 Bạn đã sở hữu đủ mọi bảo vật!","info");
+      if(twNeed())twPick(cb);else cb();return;}
     var mer=o.t==="m",d=document.createElement("div");d.className="tw-pick"+(mer?" mer":"");
     var pouch=pouchNow()-twPending();
     var h='<div class="cd"><h3>'+(mer?'🧙 Thương nhân bí ẩn · tầng '+o.f:(o.f===R.o.start&&(R.picks||"").length===0?'🎁 Chọn bảo vật cho lượt leo':'🎁 Qua tầng '+o.f+'! Chọn thêm bảo vật'))+'</h3>'
