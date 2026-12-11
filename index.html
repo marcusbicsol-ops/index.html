@@ -2777,7 +2777,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261211b"; /* + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261211c"; /* + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -21424,7 +21424,7 @@ html body #cs-root .btn-outline{color:#efe7ff!important;background:rgba(255,255,
   document.addEventListener("pointercancel",function(){if(cur){reset(cur);cur=null;}},{passive:true});
 })();
 </script>
-<!-- THEBAI:DRAW-CEREMONY — bấm bốc thẻ ⇒ vòng bài 3D xoay ⇒ học sinh chọn 1 lá ⇒ lật ra thẻ thật (kết quả vẫn do server bốc như cũ) -->
+<!-- THEBAI:DRAW-CEREMONY (v77 · 11/12/2026: xoay mượt — mặt lưng vẽ sẵn, xoay bằng GPU, dừng trang phía sau) — bấm bốc thẻ ⇒ vòng bài 3D xoay ⇒ học sinh chọn 1 lá ⇒ lật ra thẻ thật (kết quả vẫn do server bốc như cũ) -->
 <style id="tb-ceremony-css">
 #tbx-ov{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;color:#fff;
   font-family:"Baloo 2","Quicksand",system-ui,sans-serif;text-align:center;padding:16px;
@@ -21480,6 +21480,38 @@ html body #cs-root .btn-outline{color:#efe7ff!important;background:rgba(255,255,
 #tbx-ov .bt button{border:0;border-radius:999px;padding:11px 26px;font:800 16px "Baloo 2",system-ui;cursor:pointer;color:#2a1200;background:linear-gradient(135deg,#fff1a8,#ffc93c 45%,#ff8a3d);box-shadow:0 6px 22px rgba(255,170,60,.6),0 0 30px rgba(255,210,100,.5)}
 #tbx-ov .bt button.gh{color:#efe7ff;background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(220,200,255,.5)}
 @media (prefers-reduced-motion:reduce){#tbx-ov *,#tbx-ov::before{animation:none!important;transition:none!important}}
+
+/* ===== v77 · 11/12/2026: VÒNG BÀI XOAY MƯỢT TRÊN ĐIỆN THOẠI =====
+   Nguyên nhân giật cũ: (1) mỗi lá bài có 4 lớp bóng mờ + hoạ tiết conic + emoji có filter -> điện thoại phải vẽ lại 8 lớp 3D nặng;
+   (2) đổi tốc độ bằng cách đổi animation-duration giữa chừng -> vòng bài NHẢY vị trí 2 lần lúc mở;
+   (3) nền sao trôi bị khựng mỗi 60 giây (quãng trôi không khớp chu kỳ hoạ tiết); (4) lớp ánh kim dùng mix-blend-mode + chạy background-position -> vẽ lại mỗi khung hình.
+   Bản mới: mặt lưng lá bài vẽ SẴN 1 lần thành ảnh (canvas), vòng xoay chạy hoàn toàn trên GPU (Web Animations, chỉ transform),
+   tăng/giảm tốc liền mạch, không filter/blur/box-shadow động. */
+#tbx-ov::before{inset:auto;left:-260px;top:-240px;width:calc(100% + 520px);height:calc(100% + 480px);animation:tbxDrift 50s linear infinite;will-change:transform}
+@keyframes tbxDrift{to{transform:translate3d(260px,240px,0)}}
+#tbx-ov .stage{contain:layout style}
+#tbx-ov .ring{animation:none!important;will-change:transform;transform:rotateX(-12deg)}
+#tbx-ov .bk{inset:-14px;border-radius:0;box-shadow:none!important;background:var(--tbx-back) center/100% 100% no-repeat!important;
+  backface-visibility:visible;will-change:transform;transition:opacity .35s ease!important}
+#tbx-ov .bk::before,#tbx-ov .bk::after{content:none!important}
+#tbx-ov .bk:hover{filter:none}
+@media (hover:hover){#tbx-ov .bk:hover{opacity:.85}}
+#tbx-ov.picked .bk{opacity:0!important;filter:none!important}
+#tbx-ov .ring{transition:opacity .35s ease}
+#tbx-ov .hero{will-change:transform}
+#tbx-ov .flip{will-change:transform}
+#tbx-ov .face.back{box-shadow:0 0 0 3px #ffe9a8,0 0 0 7px rgba(20,10,50,.9),0 0 0 9px rgba(255,216,107,.65),0 0 34px rgba(160,110,255,.85)}
+#tbx-ov .face.back::before{filter:none;text-shadow:0 0 14px #ffd86b}
+#tbx-ov .face.front::after{mix-blend-mode:normal;opacity:.35;animation:none;background-size:100% 100%;inset:0 -150% 0 -150%;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 47%,rgba(255,220,120,.35) 52%,transparent 64%);transform:translate3d(-30%,0,0);will-change:transform}
+#tbx-ov.done .face.front::after{animation:tbxSheen 2.6s ease-in-out .2s infinite}
+@keyframes tbxSheen{0%{transform:translate3d(-30%,0,0)}60%,100%{transform:translate3d(30%,0,0)}}
+#tbx-ov .rays{transform:none;margin:-320px 0 0 -320px;will-change:transform}
+#tbx-ov.done .rays{animation:tbxRays 14s linear infinite}
+@keyframes tbxRays{to{transform:rotate(360deg)}}
+/* Lúc vòng bài đang mở: ẩn + dừng mọi hiệu ứng của trang phía sau (vốn bị che kín) để máy dồn sức cho vòng bài */
+html.tbx-open body>*:not(#tbx-ov):not(script):not(style){visibility:hidden!important}
+html.tbx-open body,html.tbx-open body::before,html.tbx-open body::after,html.tbx-open body>*:not(#tbx-ov),html.tbx-open body>*:not(#tbx-ov) *,html.tbx-open body>*:not(#tbx-ov)::before,html.tbx-open body>*:not(#tbx-ov)::after{animation-play-state:paused!important}
 </style>
 <script>
 (function(){
@@ -21494,17 +21526,52 @@ html body #cs-root .btn-outline{color:#efe7ff!important;background:rgba(255,255,
     if(k==="buy"&&!confirm("Dùng 1000 Cành Trúc để bốc thêm 1 thẻ?")){e.stopPropagation();e.preventDefault();return;}
     e.stopPropagation();e.preventDefault();open(k);
   },true);
+  /* Mặt lưng lá bài vẽ sẵn 1 lần thành ảnh (gồm cả viền + quầng sáng) -> lúc xoay GPU chỉ việc xoay ảnh, không phải vẽ lại. */
+  var BACK=null;
+  function backImg(){
+    if(BACK)return BACK;
+    try{
+      var dpr=Math.min(3,window.devicePixelRatio||1),W=124,H=168,P=14,cv=document.createElement("canvas");cv.width=W*dpr;cv.height=H*dpr;
+      var c=cv.getContext("2d");c.scale(dpr,dpr);
+      function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+      var x=P,y=P,w=W-2*P,h=H-2*P;
+      c.save();c.shadowColor="rgba(160,110,255,.85)";c.shadowBlur=16;rr(x,y,w,h,14);c.fillStyle="#2a1170";c.fill();c.restore();
+      c.save();rr(x,y,w,h,14);c.clip();
+      var g=c.createRadialGradient(x+w/2,y,4,x+w/2,y+h*0.2,h);g.addColorStop(0,"#7b4dff");g.addColorStop(0.6,"#2a1170");g.addColorStop(1,"#12073a");c.fillStyle=g;c.fillRect(x,y,w,h);
+      c.translate(x+w/2,y+h/2);c.fillStyle="rgba(255,216,107,.22)";
+      for(var i=0;i<22;i++){var a0=i*16*Math.PI/180;c.beginPath();c.moveTo(0,0);c.arc(0,0,h,a0,a0+8*Math.PI/180,false);c.closePath();c.fill();}
+      c.restore();
+      c.save();c.lineWidth=2;c.strokeStyle="#ffe9a8";rr(x+1,y+1,w-2,h-2,13);c.stroke();
+      c.lineWidth=1.5;c.strokeStyle="rgba(255,233,168,.7)";rr(x+6,y+6,w-12,h-12,10);c.stroke();
+      c.lineWidth=1.5;c.strokeStyle="rgba(255,216,107,.6)";rr(x-2.5,y-2.5,w+5,h+5,16);c.stroke();c.restore();
+      var gg=c.createRadialGradient(W/2,H/2,0,W/2,H/2,26);gg.addColorStop(0,"rgba(255,216,107,.9)");gg.addColorStop(0.35,"rgba(255,216,107,.35)");gg.addColorStop(1,"rgba(255,216,107,0)");
+      c.fillStyle=gg;c.fillRect(W/2-30,H/2-30,60,60);
+      c.save();c.shadowColor="#ffd86b";c.shadowBlur=10;c.font="34px system-ui,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🐼",W/2,H/2+2);c.restore();
+      BACK='url("'+cv.toDataURL("image/png")+'")';
+    }catch(e){BACK="linear-gradient(160deg,#7b4dff,#2a1170 60%,#12073a)";}
+    return BACK;
+  }
+  /* Vòng xoay: đoạn mở màn quay nhanh rồi CHẬM DẦN (ease-out), nối liền mạch sang vòng quay đều — cả 2 chạy trên GPU, không đổi tốc độ giữa chừng nên không bị nhảy. */
+  function spin(o){
+    var r=$(".ring",o);if(!r||!r.animate)return;
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+    var T1=1700,A1=540,LOOP=9000;
+    /* tốc độ cuối đoạn mở màn = tốc độ vòng đều (360°/9s) để nối không giật */
+    var vEnd=(360/LOOP)/(A1/T1),x2=0.6,y2=1-vEnd*(1-x2);
+    o._a1=r.animate([{transform:"rotateX(-12deg) rotateY(0deg)"},{transform:"rotateX(-12deg) rotateY(-"+A1+"deg)"}],{duration:T1,easing:"cubic-bezier(.15,.5,"+x2+","+y2.toFixed(4)+")",fill:"both"});
+    o._a2=r.animate([{transform:"rotateX(-12deg) rotateY(-"+A1+"deg)"},{transform:"rotateX(-12deg) rotateY(-"+(A1+360)+"deg)"}],{duration:LOOP,delay:T1,iterations:Infinity,easing:"linear",fill:"backwards"});
+  }
   function open(kind){
-    var o=document.createElement("div");o.id="tbx-ov";
+    var o=document.createElement("div");o.id="tbx-ov";o.style.setProperty("--tbx-back",backImg());
     var h='<div class="tt">🔮 Chọn 1 lá bài định mệnh!</div><div class="st">Các lá bài đang xoay… chạm vào lá bạn tin là may mắn nhất ✨</div><div class="stage"><div class="rays"></div><div class="ring">';
     for(var i=0;i<N;i++)h+='<div class="bk" style="--a:'+(i*360/N)+'deg"></div>';
     h+='</div><div class="hero wait"><div class="flip"><div class="face back"></div><div class="face front"><div class="fi"></div><div class="fn"></div><div class="ft"></div></div></div></div></div><div class="bt"></div>';
-    o.innerHTML=h;document.body.appendChild(o);tone([392,523,659],0.12,"triangle",40);
-    setTimeout(function(){o.classList.add("fast");setTimeout(function(){o.classList.remove("fast");},900);},50);
+    o.innerHTML=h;document.body.appendChild(o);document.documentElement.classList.add("tbx-open");tone([392,523,659],0.12,"triangle",40);
+    requestAnimationFrame(function(){spin(o);});
     Array.prototype.forEach.call(o.querySelectorAll(".bk"),function(c){c.addEventListener("click",function(){if(o.classList.contains("picked"))return;pick(o,kind);});});
   }
   async function pick(o,kind){
-    o.classList.add("picked");$(".st",o).textContent="Đang lật bài…";tone([523,659,784],0.1,"square",45);
+    o.classList.add("picked");setTimeout(function(){try{o._a1&&o._a1.cancel();o._a2&&o._a2.cancel();}catch(e){}},400);$(".st",o).textContent="Đang lật bài…";tone([523,659,784],0.1,"square",45);
     /* gọi đúng nút bốc của tab Thẻ Bài (logic cũ chạy y nguyên) */
     var btn=document.querySelector('#view-thebai [data-tb="'+kind+'"]');var oc=window.confirm;
     if(!btn){fail(o,"Không tìm thấy nút bốc thẻ, hãy thử lại.");return;}
@@ -21524,9 +21591,9 @@ html body #cs-root .btn-outline{color:#efe7ff!important;background:rgba(255,255,
       $(".bt",o).innerHTML='<button>✨ Nhận thẻ</button>';$(".bt button",o).onclick=function(){close(o);};},700);
   }
   function fail(o,msg){var hr=$(".hero",o);hr.classList.remove("wait");$(".st",o).textContent="😵 "+msg;$(".bt",o).innerHTML='<button class="gh">Đóng</button>';$(".bt button",o).onclick=function(){close(o);};}
-  function close(o){o.style.transition="opacity .25s";o.style.opacity="0";setTimeout(function(){o.remove();},260);}
+  function close(o){document.documentElement.classList.remove("tbx-open");o.style.transition="opacity .25s";o.style.opacity="0";setTimeout(function(){o.remove();},260);}
   function burst(o){var hr=$(".hero",o).getBoundingClientRect(),cx=hr.left+hr.width/2,cy=hr.top+hr.height/2,E=["✨","⭐","🌟","💫","🎉"];
-    for(var i=0;i<26;i++){var s=document.createElement("span");s.className="sp";s.textContent=E[i%E.length];s.style.left=cx+"px";s.style.top=cy+"px";o.appendChild(s);
+    for(var i=0;i<18;i++){var s=document.createElement("span");s.className="sp";s.textContent=E[i%E.length];s.style.left=cx+"px";s.style.top=cy+"px";o.appendChild(s);
       var a=Math.random()*Math.PI*2,d=120+Math.random()*160;if(s.animate)s.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:"translate(calc(-50% + "+(Math.cos(a)*d).toFixed(0)+"px),calc(-50% + "+(Math.sin(a)*d).toFixed(0)+"px)) scale(1.3) rotate(240deg)",opacity:0}],{duration:1200+Math.random()*500,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"});
       (function(x){setTimeout(function(){x.remove();},1800);})(s);}}
 })();
