@@ -2777,7 +2777,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261211c"; /* + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261211d"; /* + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -18834,6 +18834,43 @@ window.addEventListener("DOMContentLoaded", () => {
 #bs-bt .tw-clear small{display:block;font:800 14px "Baloo 2",system-ui;color:#fff6c8}
 #bs-bt .tw-runst{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 #bs-bt .tw-runst span{padding:4px 8px;border-radius:10px;background:#ffffff14;font-size:12px}#bs-bt .tw-runst small{display:block;color:#c9bfe6;font-size:10.5px}
+/* ===== [v7 · 11/12/2026] ⚔️ TUYỆT KỸ RIÊNG CỦA BOSS ===== */
+.bt-bsk.sp{background:linear-gradient(90deg,#5a1030,#2a0b40);color:#fff1a8;box-shadow:0 0 12px #ff5aa088}
+.bt-cast.sp{border-color:#ffd36b;box-shadow:0 0 34px #ffd36baa,inset 0 0 20px #ff5aa055;background:linear-gradient(170deg,#3a0b2ee8,#1a0b2ee8)}
+.bt-cast.sp b{color:#ffe28a}
+#bt-q.bsp{position:relative}
+#bt-q.bsp0 .bt-qp{box-shadow:inset 0 0 0 3px #2fbf6a99;border-radius:16px}
+#bt-q.bsp0 .bt-qp::after{content:"🌿🌿🌿";position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:18px;letter-spacing:10px;pointer-events:none}
+.bt-qp{position:relative}
+.bt-bite{position:absolute;top:0;bottom:0;left:50%;width:34%;border-radius:6px;pointer-events:none;
+  background:radial-gradient(circle at 0 20%,transparent 14px,#5a3b2a 15px) 0 0/100% 34% repeat-y;opacity:.96;animation:bspBite .35s ease-out both}
+@keyframes bspBite{from{transform:translateX(30%);opacity:0}}
+#bt-q.bsp2 .bt-qp{box-shadow:0 0 0 3px #2f8fe8aa,0 0 18px #2f8fe866;border-radius:16px}
+#bt-q.bsp3 .bt-qp{box-shadow:0 0 0 3px #ff6a2aaa,0 0 18px #ff6a2a66;border-radius:16px}
+#bt-q.bsp4 .bt-qp{box-shadow:0 0 0 3px #e8b923aa,0 0 18px #e8b92366;border-radius:16px}
+.bt-hearts i.burn{animation:bspBurn .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ff6a00)}
+@keyframes bspBurn{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.25) rotate(6deg)}}
+.bt-boss.kz svg{filter:drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 22px #e8b923) brightness(1.15)}
+.bt-combo.root{box-shadow:0 0 0 3px #2fbf6a,0 0 16px #2fbf6a99}
+.bt-combo.eat{animation:bspEat .6s ease-out}
+@keyframes bspEat{0%{transform:scale(1)}30%{transform:scale(.6) rotate(-12deg)}100%{transform:scale(1)}}
+.bt-time.hurt{animation:bspHurt .5s ease-out}
+@keyframes bspHurt{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bt-qtm.fire i{background:linear-gradient(90deg,#ff2a00,#ffb300)}
+.bz-bsp{border-color:color-mix(in srgb,var(--ec) 60%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--ec) 22%,#2a2049),#1a1430)}
+.bz-bsp h4{margin:0 0 8px}
+.bz-bsp h4 small{font-weight:600;opacity:.75}
+.bz-bsp .r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #ffffff22}
+.bz-bsp .r:first-of-type{border-top:0}
+.bz-bsp .r .i{flex:0 0 36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#ffffff14}
+.bz-bsp .r b{color:#ffe28a}
+.bz-bsp .r p{margin:2px 0 0;font-size:13px;line-height:1.45;opacity:.92}
+.bz-bsp .r small{opacity:.7}
+.bz-bsp .r.ct b{color:#9be7a8}
+.bz-healbar{position:relative;margin-top:6px;height:20px;border-radius:999px;background:#ffffff14;overflow:hidden}
+.bz-healbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2fbf6a,#9be7a8)}
+.bz-healbar span{position:relative;display:block;text-align:center;font:700 11.5px/20px "Baloo 2",system-ui;color:#fff;text-shadow:0 1px 0 #0008}
+@media (prefers-reduced-motion:reduce){.bt-bite,.bt-hearts i.burn,.bt-combo.eat,.bt-time.hurt{animation:none}}
 </style>
 <!-- BOSS:SCRIPT (v5 · 09/12/2026: + Sao Bản Mệnh & Xà Phu, bùa, boss ra chiêu/biến hình/biết nói, Boss Phục Thù, Tháp Luyện Ngục) — 🐉 Boss Lớp Hằng Tuần + 🏯 Tháp Luyện Ngục. RPC: boss_get_p / boss_start_p / boss_end_p / boss_sacrifice_p (file sql_BOSS_LOP) + tower_get_p / tower_start_p / tower_end_p (file sql_THAP_LUYEN_NGUC_v1.sql).
      Mỗi lượt chỉ 2 lệnh gọi nhỏ; câu hỏi + hiệu ứng chạy hoàn toàn trên máy. Hàm bossSim() PHẢI giống hệt boss_sim() trong SQL.
@@ -18887,6 +18924,13 @@ window.addEventListener("DOMContentLoaded", () => {
   /* 🧪 Bùa trợ chiến (giá GIỐNG boss_cfg()->charms trong SQL) */
   var CH=[{k:"h",i:"💖",n:"Bùa Hộ Tâm",d:"+1 tim",cost:50},{k:"t",i:"⏳",n:"Đồng Hồ Cát",d:"+15 giây",cost:60},{k:"d",i:"🔥",n:"Linh Đan Cuồng Nộ",d:"Sát thương ×1,2",cost:100}];
   /* 👹 3 chiêu quấy rối của boss (mã 0/1/2 GIỐNG boss_sim SQL) */
+  /* [v7] Tuyệt kỹ + nội tại riêng của 5 boss (giống boss_sim SQL). ctr = Linh Thú hệ khắc boss. */
+  var BSP=[{i:"🌿",n:"Rễ Trói",d:"3 câu tới KHÔNG tăng combo!",f:"Đúng cả 3 câu để PHÁ CHIÊU!",pi:"🌳",pn:"Hút Nhựa Sống",pd:"Mỗi câu trả lời SAI giúp boss hồi 0,5% máu (mỗi ngày tối đa 20%, không hồi vượt mốc giáp gần nhất).",ct:"Linh Thú hệ Kim: boss chỉ hồi ½ từ câu sai của bạn. Trả lời cẩn thận là cách phá tốt nhất!"},
+    {i:"👄",n:"Nuốt Chữ",d:"3 câu tới bị che bớt chữ!",f:"Trả lời đúng câu bị che = ×2 sát thương!",pi:"🍖",pn:"Tham Ăn",pd:"Combo chạm 8 thì có 25% bị boss nuốt mất 3 combo.",ct:"Linh Thú hệ Mộc: miễn hoàn toàn Tham Ăn."},
+    {i:"🌊",n:"Thủy Triều Quên Lãng",d:"Hỏi lại câu bạn vừa làm!",f:"Trả lời đúng lần nữa = +1 ❤️!",pi:"🐉",pn:"Vảy Nghịch",pd:"Mỗi câu trả lời sai: boss phản đòn, bạn mất thêm 3 giây.",ct:"Linh Thú hệ Thổ: không bị mất giây."},
+    {i:"🔥",n:"Hỏa Ấn",d:"Boss đốt 1 tim của bạn!",f:"Đúng 2 câu liên tiếp để DẬP LỬA = đòn ×3! Sai thì mất thêm 1 tim.",pi:"😡",pn:"Lửa Giận",pd:"Boss còn dưới 25% máu: mỗi câu chỉ có 6 giây, hết giờ tính sai.",ct:"Linh Thú hệ Thủy: dập lửa chỉ cần 1 câu."},
+    {i:"✨",n:"Kim Cang Bất Hoại",d:"3 câu tới boss KHÔNG nhận sát thương!",f:"Vẫn đúng cả 3 câu thì PHÁ CHIÊU, phản đòn ×4!",pi:"🛡️",pn:"Thiết Bích",pd:"Mỗi đòn đánh có 15% bị đỡ, chỉ gây ½ sát thương. Đòn tuyệt chiêu (đủ 5 combo) xuyên giáp.",ct:"Linh Thú hệ Hỏa: tỉ lệ bị đỡ giảm còn 7%."}];
+  var BSPC=[15,12,10,12,8];
   var BSK=[{i:"🌀",n:"Mê Hồn Trận",d:"Đáp án nhảy lung tung!"},{i:"🌫️",n:"Sương Mù Quên Chữ",d:"Đề bài mờ dần!"},{i:"⚡",n:"Thúc Mạng Chú",d:"Chỉ 4 giây mỗi câu!"}];
   /* 💬 Thoại của boss */
   var SAY={start:[["Rừng này là của ta! Biến đi!","Lá của ta sẽ che hết chữ của ngươi!"],["Ta đói quá… chữ của ngươi trông ngon ghê!","Bao nhiêu từ vựng ta cũng nuốt hết!"],["Ta đã cuốn trôi hết bài của ngươi rồi!","Quên bài chưa? Hắc Long ta lo hết!"],["Lửa của ta sẽ thiêu rụi vở của ngươi!","Nóng chưa? Còn nóng hơn bài kiểm tra đấy!"],["Giáp của ta không gì xuyên thủng!","Đến đây, ta chờ lâu rồi!"]],
@@ -18907,33 +18951,46 @@ window.addEventListener("DOMContentLoaded", () => {
   var BOSSN=[{n:"Thụ Yêu Ngàn Năm",e:1},{n:"Thao Thiết Nuốt Chữ",e:4},{n:"Hắc Long Quên Bài",e:2},{n:"Hỏa Kỳ Lân",e:3},{n:"Thiết Giáp Ma Tướng",e:0}];
 
   /* ===================== MÔ PHỎNG 1 LƯỢT (giống hệt boss_sim() SQL) ===================== */
-  function bossSim(seq,sk,H0,slv,skh,xp,seed,p2){slv=slv|0;var hearts=H0,combo=0,raw=0,ults=0,tb=0,poison=0,guard=sk==='guard'?1:0,rev=sk==='rev'?1:0,streak=0,n=0,i,ch,fast,hard,m,crit,x,d,u,need,prev,f=1,ev=[],e,stars=0,xps=0,v,
-      rs=seed>0?seed:0,nt=0,nty=0,skl=0,skt=-1,skok=false,brks=0;
+  function bossSim(seq,sk,H0,slv,skh,xp,seed,p2,bo){slv=slv|0;var hearts=H0,combo=0,raw=0,ults=0,tb=0,poison=0,guard=sk==='guard'?1:0,rev=sk==='rev'?1:0,streak=0,n=0,i,ch,fast,hard,m,crit,x,d,u,need,prev,f=1,ev=[],e,stars=0,xps=0,v,
+      rs=seed>0?seed:0,nt=0,nty=0,skl=0,skt=-1,skok=false,brks=0,skn=3,
+      /* [v7] tuyệt kỹ riêng của boss (giống hệt boss_sim SQL) */
+      b=(bo&&bo.b>=0&&bo.b<=4)?bo.b:-1,rv=!!(bo&&bo.rv),ctr=!!(bo&&bo.ctr),spc=0,spl=3,rp=0,insp,inc,isu,rb,burned=false,wr=0,tp=0,blk=0,eats=0,ths=0,burns=0;
+    if(b>=0){spc=[15,12,10,12,8][b];if(rv)spc=Math.floor(spc/2);spl=b===2?1:(b===3?(ctr?1:2):3);if(rs>0){rp=(rs*16807)%2147483647;if(rp===0)rp=1;}}
     function rnd(){rs=(rs*48271)%2147483647;return rs;}
-    function sched(){nt=n+(p2?4:6)+rnd()%3;nty=rnd()%3;}
-    if(rs>0){nt=(p2?3:5)+rnd()%3;nty=rnd()%3;}
+    function sp(){if(b>=0&&rnd()%100<spc)nty=3;}
+    function sched(){nt=n+(p2?4:6)+rnd()%3;nty=rnd()%3;sp();}
+    function roll(pm){rp=(rp*48271)%2147483647;return rp%1000<pm;}
+    if(rs>0){nt=(p2?3:5)+rnd()%3;nty=rnd()%3;sp();}
     for(i=0;i<seq.length;i++){if(hearts<=0)break;ch=seq.charAt(i);n++;e={};
-      if(skl===0&&rs>0&&n===nt){skl=3;skt=nty;skok=true;}
-      if(ch==='X'){if(skl>0){skok=false;skl--;e.skf=1;if(skl===0)sched();}
-        prev=combo;if(guard>0){guard--;combo=sk==='regen'?Math.floor(combo/2):0;streak=0;e.block=1;ev.push(e);continue;}
+      if(skl===0&&rs>0&&n===nt){skt=nty;skl=nty===3?spl:3;skn=skl;skok=true;burned=false;}
+      insp=skl>0&&skt===3;if(insp)e.sp=1;
+      if(ch==='X'){wr++;if(b===2&&!ctr){tp+=rv?1.5:3;e.tide=1;}
+        if(skl>0){if(insp&&b===3&&!burned){burned=true;hearts--;burns++;e.burn=1;}skok=false;skl--;e.skf=1;if(skl===0)sched();}
+        prev=combo;if(guard>0){guard--;combo=sk==='regen'?Math.floor(combo/2):0;streak=0;e.block=1;if(hearts<=0&&rev>0){rev=0;hearts=1;combo=0;e.rev=1;}ev.push(e);continue;}
         hearts--;streak=0;combo=sk==='regen'?Math.floor(combo/2):0;if(hearts<=0&&rev>0){rev=0;hearts=1;combo=0;e.rev=1;}ev.push(e);continue;}
-      fast=ch==='F'||ch==='G';hard=ch==='G'||ch==='D';combo++;m=Math.min(1+0.1*combo,3);crit=fast?(sk==='crit'?2:1.5):1;x=1;
+      fast=ch==='F'||ch==='G';hard=ch==='G'||ch==='D';rb=raw;inc=!(insp&&b===0);if(inc)combo++;else e.root=1;
+      m=Math.min(1+0.1*combo,3);crit=fast?(sk==='crit'?2:1.5):1;x=1;
       if(sk==='swift'){streak=fast?streak+1:0;x=x*(1+0.1*Math.min(streak,5));}
       if(sk==='hard'&&hard)x=x*1.8;
       if(sk==='rage')x=x*(1+0.2*(H0-hearts));
-      d=10*m*crit*x;if(poison>0){d=d+6*m;poison--;e.po=1;}
-      raw=raw+d;e.hit=d;need=sk==='roar'?6:5;
-      if(combo%need===0){ults++;u=5*d;if(sk==='roar')u=u*2.0;if(sk==='prism')u=u*1.5;if(sk==='octo')u=6.8*d;if(sk==='quake')u=u+0.1*raw;
+      d=10*m*crit*x;need=sk==='roar'?6:5;isu=inc&&combo%need===0;
+      if(b===4&&!isu&&rp>0){if(roll(rv?(ctr?35:75):(ctr?70:150))){d=d*0.5;blk++;e.blk=1;}}
+      if(insp&&b===1){d=d*2;e.nc=1;}
+      if(poison>0){d=d+6*m;poison--;e.po=1;}
+      raw=raw+d;e.hit=d;
+      if(isu){ults++;u=5*d;if(sk==='roar')u=u*2.0;if(sk==='prism')u=u*1.5;if(sk==='octo')u=6.8*d;if(sk==='quake')u=u+0.1*raw;
         if(sk==='poison')poison=5;if(sk==='time')tb+=5;if(sk==='heal')hearts=Math.min(hearts+1,H0);raw=raw+u;e.ult=u;}
-      if(slv>0&&combo===10){stars++;v=5*d*(1+0.1*slv)*(skh?1.3:1);raw=raw+v;e.star=v;}
-      if(xp&&combo===13){xps++;v=8*d*1.3;raw=raw+v;e.xp=v;}
-      if(skl>0){skl--;if(skl===0){if(skok){brks++;v=4*d;raw=raw+v;e.brk=v;}else e.skf=1;sched();}}
+      if(inc&&slv>0&&combo===10){stars++;v=5*d*(1+0.1*slv)*(skh?1.3:1);raw=raw+v;e.star=v;}
+      if(inc&&xp&&combo===13){xps++;v=8*d*1.3;raw=raw+v;e.xp=v;}
+      if(b===1&&inc&&combo===8&&!ctr&&rp>0){if(roll(rv?125:250)){combo=combo-3;eats++;e.eat=1;}}
+      if(insp&&b===4){raw=rb;e.kz=1;e.hit=0;if(e.ult)e.ult=0;if(e.star)e.star=0;if(e.xp)e.xp=0;}
+      if(skl>0){skl--;if(skl===0){if(skok){if(skt===3&&b===2){hearts=Math.min(hearts+1,H0);ths++;e.th=1;}else{brks++;v=(skt===3&&b===3?3:4)*d;raw=raw+v;e.brk=v;}}else e.skf=1;sched();}}
       ev.push(e);}
     if(sk==='team_heart'||sk==='team_break'||sk==='team_dmg')f=1.1;else if(sk==='time')f=1.1;else if(sk==='heal')f=1.08;else if(sk==='quake')f=1.05;
     f=f*(1+0.02*slv);
     /* chiêu boss ảnh hưởng câu KẾ TIẾP (để web hiển thị) */
-    var nx=null;if(skl>0)nx={t:skt,k:3-skl};else if(rs>0&&n+1===nt)nx={t:nty,k:0};
-    return{raw:raw*f,ults:ults,tb:tb,n:n,hearts:hearts,combo:combo,f:f,ev:ev,stars:stars,xps:xps,brks:brks,nx:nx};}
+    var nx=null;if(skl>0)nx={t:skt,k:skn-skl,L:skn};else if(rs>0&&n+1===nt)nx={t:nty,k:0,L:nty===3?spl:3};
+    return{raw:raw*f,ults:ults,tb:tb,n:n,hearts:hearts,combo:combo,f:f,ev:ev,stars:stars,xps:xps,brks:brks,nx:nx,wr:wr,tp:tp,blk:blk,eats:eats,ths:ths,burns:burns};}
   /* ===================== 🏯 THÁP LUYỆN NGỤC: mô phỏng 1 lượt leo (giống hệt tower_sim() SQL) ===================== */
   /* LÕI MÔ PHỎNG THÁP — bản dùng chung cho web (towerSim) và để chỉnh số. PHẢI giống tower_sim() SQL. */
   var TW={A:50,G:1.025,GATE:1.3,FSEC:8,HEAL_F:41,HEAL_PCT:0.1,ARM_F:56,ARM_MUL:0.6};
@@ -19075,6 +19132,7 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<li><b>🧪 Bùa trợ chiến</b> (mua trước mỗi lượt, mỗi loại 1 lần): 💖 Hộ Tâm +1 tim (50 Trúc) · ⏳ Đồng Hồ Cát +15 giây (60) · 🔥 Linh Đan Cuồng Nộ sát thương ×1,2 (100).</li>'
       +'<li><b>👹 Boss ra chiêu</b> giữa lượt, mỗi chiêu kéo dài 3 câu: 🌀 Mê Hồn Trận (đáp án nhảy lung tung) · 🌫️ Sương Mù (đề bài mờ dần) · ⚡ Thúc Mạng Chú (4 giây/câu, hết giờ tính sai). Đúng cả 3 câu ⇒ <b>PHÁ CHIÊU</b>: phản đòn ×4.</li>'
       +'<li><b>Boss biến hình</b> khi còn dưới 25% máu: ra chiêu dày hơn — cả lớp dồn sức kết liễu nhé!</li>'
+      +'<li><b>⚔️ Tuyệt kỹ riêng của từng boss</b> (Boss Phục Thù: tỉ lệ ½; Linh Thú hệ khắc boss kháng một phần):<ul>'+BSP.map(function(x,i){return'<li><b>'+esc(BOSSN[i].n)+'</b> — '+x.pi+' <b>'+esc(x.pn)+'</b>: '+esc(x.pd)+' · '+x.i+' <b>'+esc(x.n)+'</b> ('+BSPC[i]+'%): '+esc(x.d)+' '+esc(x.f)+' <i>'+esc(x.ct)+'</i></li>';}).join("")+'</ul></li>'
       +'<li><b>🔥 Boss Phục Thù:</b> hạ boss xong là <b>ngay lập tức</b> 1 boss phục thù (hệ kế tiếp) xông ra, máu = ½ boss chính. Hạ được thì người đánh boss đó nhận thưởng = ⅓ boss chính (góp mặt đủ khi đánh ≥2 lượt). Không giới hạn — lớp càng mạnh càng nhiều Trúc! 5 lượt/ngày tính chung cho mọi boss.</li>'
       +'<li><b>Hiến tế:</b> Chủ Nhật 15:00–21:00 nếu boss còn sống, 1 bạn có Linh Thú Truyền Thuyết hiến tế => cả lớp nhận đủ thưởng, người hiến tế +600 Trúc nhưng trở lại Gấu Trúc. Không ai hiến tế => boss trốn, không ai nhận gì.</li>'
       +'</ul>'+rulesTables()+'</details>';}
@@ -19119,6 +19177,8 @@ window.addEventListener("DOMContentLoaded", () => {
       h+='<button class="bz-go" id="bz-go"'+(left?"":" disabled")+'>⚔️ XUẤT CHIẾN<small>'+(left?'Hôm nay còn '+left+'/'+(d.runsDay||5)+' lượt':'Hết lượt hôm nay, mai quay lại nhé!')+'</small></button>';
       if(!left&&!d.lenhUsed&&d.vci&&(d.vci.lenh|0)>0)h+='<button class="bz-btn g" id="bz-lenh" style="margin-top:8px">🎫 Dùng Lệnh Bài Tái Chiến (+1 lượt hôm nay) · còn '+(d.vci.lenh|0)+'</button>';}
     h+='</div></div>';
+    /* [v7] 📜 Bí kíp đánh boss: nội tại + tuyệt kỹ + cách phá của boss đang xuất hiện */
+    if(d.st==="alive")h+=bspHtml(d);
     /* chuỗi boss đã hạ trong tuần */
     if(d.rounds&&d.rounds.length){var tot=0;h+='<div class="bz-sec bz-chain"><h4>🔥 Chuỗi boss tuần này</h4>';
       d.rounds.forEach(function(x){var bb=BOSSN[x.b]||BOSSN[0];if(x.rw!=null)tot+=x.rw;
@@ -19167,6 +19227,12 @@ window.addEventListener("DOMContentLoaded", () => {
       call("vc_use_p",{p_item:"lenh"}).then(function(r){st.busy=false;if(r&&r.ok){toast("🎫 Đã dùng Lệnh Bài! Xuất chiến thêm 1 lượt nào ⚔️","success");load(true);}else toast(r&&r.error==="lenh_used"?"Hôm nay bạn đã dùng Lệnh Bài rồi":"Không dùng được Lệnh Bài");}).catch(function(){st.busy=false;toast("Lỗi mạng");});};
     var rl=root.querySelector(".bz-rules");if(rl)rl.addEventListener("toggle",function(){st.rulesOpen=rl.open;});}
   /* ===== [v69] 📜 BẢNG GHI CÔNG TUẦN NÀY: sát thương + Trúc từng bạn của mỗi boss đã hạ / phong ấn (server chỉ trả tuần hiện tại) ===== */
+  function bspHtml(d){var x=BSP[d.boss],b=BOSSN[d.boss]||BOSSN[0],rv=(d.rnd|0)>0,wk=EL[d.weak],hd=d.healToday|0;if(!x)return"";
+    return'<div class="bz-sec bz-bsp" style="--ec:'+EL[b.e].c+'"><h4>📜 Bí kíp đánh '+esc(b.n)+(rv?' <small>(Phục Thù: tỉ lệ ½)</small>':'')+'</h4>'
+      +'<div class="r"><span class="i">'+x.pi+'</span><div><b>Nội tại · '+esc(x.pn)+'</b><p>'+esc(x.pd)+(rv&&d.boss===0?' (Phục Thù: 0,25%/câu, tối đa 10%/ngày)':'')+'</p>'
+        +(d.boss===0?'<div class="bz-healbar"><i style="width:'+Math.min(100,hd/Math.max(1,d.hpMax)*100/(rv?10:20)*100).toFixed(1)+'%"></i><span>Hôm nay đã hồi '+fmtN(hd)+' máu ('+(hd/Math.max(1,d.hpMax)*100).toFixed(1)+'% / tối đa '+(rv?10:20)+'%)</span></div>':'')+'</div></div>'
+      +'<div class="r"><span class="i">'+x.i+'</span><div><b>Tuyệt kỹ · '+esc(x.n)+'</b> <small>('+(rv?Math.floor(BSPC[d.boss]/2):BSPC[d.boss])+'% mỗi lần ra chiêu)</small><p>'+esc(x.d)+' '+esc(x.f)+'</p></div></div>'
+      +'<div class="r ct"><span class="i">'+wk.i+'</span><div><b>Cách khắc chế</b><p>'+esc(x.ct)+'</p></div></div></div>';}
   function histHtml(d){var H=d.hist||[];if(!H.length)return"";var sel=st.histSel;if(sel==null||!H.some(function(x){return x.n===sel;}))sel=H[H.length-1].n;
     var x=H.filter(function(y){return y.n===sel;})[0],bb=BOSSN[x.b]||BOSSN[0],rows=x.rows||[],top=rows.length?Math.max(1,rows[0].d):1,td=0,tw=0,mi=0;
     rows.forEach(function(r,k){td+=r.d||0;tw+=r.w||0;if(r.u===state.username)mi=k+1;});
@@ -19226,7 +19292,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if(!r||!r.ok){var m={no_runs:"Hôm nay bạn đã hết lượt",boss_over:"Boss đã bị hạ / bỏ trốn",no_boss:"Chưa có boss tuần này",no_bamboo:"Không đủ Trúc để mua bùa"};toast(m[r&&r.error]||"Không vào trận được");load(true);return;}
       st.d.dayRuns=r.dayRuns;var s=r.snap,a=animalInfo(s.aid,null);
       if(r.cost>0){refreshPouch();} /* FIX 11/12: KHÔNG tự trừ Trúc trên máy (server đã trừ) — trừ 2 nơi sẽ bị lượt lưu sau trừ thêm lần nữa */
-      R={bossI:st.d.boss,bi:st.d.boss,fe:st.d.e,rnd:st.d.rnd|0,snap:s,sk:s.sk||null,h0:s.h0,a:a,W:W,deck:shuf(W.slice()),di:0,seq:"",seed:+s.seed||0,p2:!!s.p2,ch:s.ch||"",prev:bossSim("",s.sk||null,s.h0,s.slv|0,!!s.skh,!!s.xp,+s.seed||0,!!s.p2),slv:s.slv|0,skh:!!s.skh,xp:!!s.xp,star:s.star|0,limit:r.sec||90,used:0,last:0,paused:true,
+      R={bossI:st.d.boss,bi:st.d.boss,fe:st.d.e,rnd:st.d.rnd|0,snap:s,sk:s.sk||null,h0:s.h0,a:a,W:W,deck:shuf(W.slice()),di:0,seq:"",seed:+s.seed||0,p2:!!s.p2,ch:s.ch||"",bo:{b:st.d.boss|0,rv:(st.d.rnd|0)>0,ctr:!!s.ctr},prev:bossSim("",s.sk||null,s.h0,s.slv|0,!!s.skh,!!s.xp,+s.seed||0,!!s.p2,{b:st.d.boss|0,rv:(st.d.rnd|0)>0,ctr:!!s.ctr}),slv:s.slv|0,skh:!!s.skh,xp:!!s.xp,star:s.star|0,limit:r.sec||90,used:0,last:0,paused:true,
         mult:(+s.em)*(+s.lm)*(+s.bm)*(+s.bu||1)*(r.shield?(s.tn?0.75:0.5):1),shield:!!r.shield,hp:st.d.hp,hpMax:st.d.hpMax,gs:st.d.gs|0,gsMax:st.d.gsMax|0,gsCan:!!st.d.gsCan,gsPct:+((st.d.gsCfg||{}).pct)||40,gsTrig:+((st.d.gsCfg||{}).trig)||20,eye:0,q:null,lock:true,done:false,best:0,okN:0};
       openBattle();}).catch(function(){st.busy=false;toast("Lỗi mạng");});}
   function openBattle(){var o=$("bs-bt");if(o)o.remove();o=document.createElement("div");o.id="bs-bt";var b=BOSSN[R.bi]||BOSSN[0],e=EL[R.fe];o.style.setProperty("--ec",e.c);
@@ -19248,36 +19314,49 @@ window.addEventListener("DOMContentLoaded", () => {
     step();}
   function anim(el,k,d,o){if(!el||!el.animate){return{finished:Promise.resolve(),onfinish:null};}var a=el.animate(k,Object.assign({duration:RM?1:d,easing:"ease-out",fill:"forwards"},o||{}));return a;}
   function tick(){if(!R||R.done)return;var t=performance.now();if(!R.paused){R.used+=(t-R.last)/1000;}R.last=t;
-    var lim=R.limit+R.prev.tb,left=Math.max(0,lim-R.used),bar=$("bt-time"),sec=$("bt-sec");
+    var lim=R.limit+R.prev.tb-(R.prev.tp||0),left=Math.max(0,lim-R.used),bar=$("bt-time"),sec=$("bt-sec");
     if(bar){bar.firstChild.style.transform="scaleX("+(left/lim).toFixed(4)+")";bar.classList.toggle("low",left<15);}if(sec)sec.textContent=Math.ceil(left);
     if(left<=0&&!R.lock){finish();return;}if(left<=0&&R.lock){R.timeUp=true;}
     R.tm=setTimeout(tick,100);}
   function pips(c){var el=$("bt-pips");if(!el)return;var need=R.sk==="roar"?6:5,on=c%need,h="";for(var i=0;i<need;i++)h+='<i class="'+(i<on?"on":"")+'"></i>';el.innerHTML=h;}
-  function mkQ(){var W=R.W;if(R.di>=R.deck.length){R.deck=shuf(W.slice());R.di=0;}var w=R.deck[R.di++];
+  function mkQ(fw){var W=R.W,w;if(fw&&W.indexOf(fw)>=0)w=fw;else{if(R.di>=R.deck.length){R.deck=shuf(W.slice());R.di=0;}w=R.deck[R.di++];}
     var hardP=R.sk==="hard"?0.45:0.33,t=(w.pinyin&&Math.random()<hardP)?2:(Math.random()<.5?0:1);
     var pool=shuf(W.filter(function(x){return x!==w&&(t===0?x.meaning!==w.meaning:x.hanzi!==w.hanzi);})).slice(0,3),opts=shuf(pool.concat([w]));
     return{w:w,t:t,o:opts};}
-  function nextQ(){if(!R||R.done)return;if(R.timeUp){finish();return;}var q=mkQ();R.q=q;var box=$("bt-q");
+  function nextQ(){if(!R||R.done)return;if(R.timeUp){finish();return;}
+    var nx0=R.prev.nx,spx=!R.tw&&nx0&&nx0.t===3;  /* [v7] tuyệt kỹ riêng của boss */
+    var q=mkQ(spx&&R.bi===2?R.lastW:null);R.q=q;R.lastW=q.w;var box=$("bt-q");
     var head=q.t===0?'<div class="hz">'+esc(q.w.hanzi)+'</div>':(q.t===1?'<div class="mn">'+(q.w.emoji?esc(q.w.emoji)+" ":"")+esc(q.w.meaning)+'</div>':'<div class="py">'+esc(q.w.pinyin)+'</div>');
     var tt=q.t===0?"Chữ này nghĩa là gì?":(q.t===1?"Chữ Hán nào có nghĩa này?":'<span class="hd">★ Câu khó</span> · Pinyin này là chữ nào?');
     var gone=-1;if(R.eye>0){var bad=[];q.o.forEach(function(x,k){if(x!==q.w)bad.push(k);});gone=bad[Math.floor(Math.random()*bad.length)];R.eye--;}
     box.innerHTML='<div class="bt-qt">'+tt+(gone>=0?' · 👁️ Toàn Tri Nhãn':'')+'</div><div class="bt-qp">'+head+'</div><div class="bt-op">'+q.o.map(function(x,k){return'<button data-k="'+k+'" class="'+(q.t===0?"":"hz")+(k===gone?" gone":"")+'">'+esc(q.t===0?x.meaning:x.hanzi)+'</button>';}).join("")+'</div>';
     Array.prototype.forEach.call(box.querySelectorAll("button"),function(bt){bt.onclick=function(){answer(+bt.getAttribute("data-k"),bt);};});
     var nx=R.prev.nx;clearSkill();
-    if(nx){var sk=BSK[nx.t];box.insertAdjacentHTML("afterbegin",'<div class="bt-bsk">'+sk.i+' '+sk.n+' · '+(nx.k+1)+'/3</div>');
-      var go=function(){R.qs=performance.now();R.lock=false;applySkill(nx.t);};
+    if(nx){var sk=spx?BSP[R.bi]:BSK[nx.t];box.insertAdjacentHTML("afterbegin",'<div class="bt-bsk'+(spx?' sp':'')+'">'+sk.i+' '+sk.n+' · '+(nx.k+1)+'/'+(nx.L||3)+'</div>');
+      var go=function(){R.qs=performance.now();R.lock=false;applySkill(nx.t);fireTimer();};
       if(nx.k===0){R.paused=true;R.lock=true;skillFx(nx.t);setTimeout(function(){if(!R||R.done)return;R.paused=false;R.last=performance.now();go();},RM?100:1100);}else go();
       return;}
-    R.qs=performance.now();R.lock=false;}
+    R.qs=performance.now();R.lock=false;fireTimer();}
+  /* [v7] 😡 Lửa Giận của Hỏa Kỳ Lân: boss dưới 25% máu => mỗi câu 6 giây (hết giờ tính sai) */
+  function fireTimer(){if(!R||R.tw||R.bi!==3||!R.p2||R.skT)return;var box=$("bt-q");if(!box)return;
+    box.insertAdjacentHTML("beforeend",'<div class="bt-qtm fire"><i></i></div>');var bar=box.querySelector(".bt-qtm i");if(bar)anim(bar,[{transform:"scaleX(1)"},{transform:"scaleX(0)"}],6000,{easing:"linear"});
+    R.skT=setTimeout(function(){if(R&&!R.lock&&!R.done)answer(-1,null);},6000);}
   /* hiệu ứng chiêu boss lên câu hiện tại */
-  function clearSkill(){if(R&&R.skI){clearInterval(R.skI);R.skI=null;}if(R&&R.skT){clearTimeout(R.skT);R.skT=null;}}
+  function clearSkill(){if(R&&R.skI){clearInterval(R.skI);R.skI=null;}if(R&&R.skT){clearTimeout(R.skT);R.skT=null;}
+    var bo=$("bt-boss");if(bo)bo.classList.remove("kz");var cb=$("bt-combo");if(cb)cb.classList.remove("root");}
   function applySkill(t){var box=$("bt-q");if(!box)return;
+    if(t===3&&!R.tw){var b=R.bi,qp=box.querySelector(".bt-qp");box.classList.add("bsp","bsp"+b);
+      if(b===1&&qp)qp.insertAdjacentHTML("beforeend",'<i class="bt-bite"></i>');
+      if(b===3){var hs=$("bt-hearts");if(hs){var on=hs.querySelectorAll("i:not(.off)");if(on.length)on[on.length-1].classList.add("burn");}}
+      if(b===4){var bo=$("bt-boss");if(bo)bo.classList.add("kz");}
+      if(b===0){var cb=$("bt-combo");if(cb)cb.classList.add("root");}
+      return;}
     if(t===0){var bs=box.querySelectorAll(".bt-op button");R.skI=setInterval(function(){var ord=shuf([0,1,2,3]);Array.prototype.forEach.call(bs,function(b,j){b.style.order=ord[j];});},950);}
     else if(t===1){var qp=box.querySelector(".bt-qp");if(qp)qp.classList.add("fog");}
     else{box.insertAdjacentHTML("beforeend",'<div class="bt-qtm"><i></i></div>');var bar=box.querySelector(".bt-qtm i");if(bar)anim(bar,[{transform:"scaleX(1)"},{transform:"scaleX(0)"}],4000,{easing:"linear"});
       R.skT=setTimeout(function(){if(R&&!R.lock&&!R.done)answer(-1,null);},4000);}}
-  function skillFx(t){var sk=BSK[t],host=$("bt-in");if(!host)return;var b=$("bt-boss");if(b){b.classList.remove("hit","atk");void b.offsetWidth;b.classList.add("atk");}
-    say(pick(SAY.skill));var c=document.createElement("div");c.className="bt-cast";c.innerHTML='<b>'+sk.i+' '+esc(R.tw?floorName(R.fl):(BOSSN[R.bi]||{}).n)+' ra chiêu!</b><span>'+sk.n+'</span><small>'+sk.d+' Đúng cả 3 câu để PHÁ CHIÊU!</small>';
+  function skillFx(t){var spx=t===3&&!R.tw,sk=spx?BSP[R.bi]:BSK[t],host=$("bt-in");if(!host)return;var b=$("bt-boss");if(b){b.classList.remove("hit","atk");void b.offsetWidth;b.classList.add("atk");}
+    say(pick(SAY.skill));var c=document.createElement("div");c.className="bt-cast";c.innerHTML='<b>'+sk.i+' '+esc(R.tw?floorName(R.fl):(BOSSN[R.bi]||{}).n)+' ra chiêu!</b><span>'+sk.n+'</span><small>'+sk.d+' '+(spx?sk.f:'Đúng cả 3 câu để PHÁ CHIÊU!')+'</small>';if(spx){c.classList.add("sp");c.querySelector("b").innerHTML=sk.i+' TUYỆT KỸ: '+esc(sk.n)+'!';c.querySelector("span").textContent=(BOSSN[R.bi]||{}).n||"";flash("radial-gradient(circle,"+EL[(BOSSN[R.bi]||{}).e|0].c+"aa,transparent 70%)",700,1);shake(true);}
     host.appendChild(c);tone([196,147],0.2,"sawtooth",45);gone(c,anim(c,[{transform:"scale(.6)",opacity:0},{transform:"scale(1.05)",opacity:1,offset:.2},{transform:"scale(1)",opacity:1,offset:.8},{opacity:0}],1100));}
   function p2Fx(){var host=$("bt-in");if(!host)return;flash("radial-gradient(circle,rgba(255,40,40,.6),transparent 70%)",900,1);shake(true);say(pick(SAY.p2));
     var c=document.createElement("div");c.className="bt-cast p2";c.innerHTML='<b>👹 BOSS BIẾN HÌNH!</b><span>Còn dưới 25% máu</span><small>Boss sẽ ra chiêu dày hơn. Cố lên, sắp hạ được rồi!</small>';host.appendChild(c);tone([110,98,82],0.3,"sawtooth",55);
@@ -19292,7 +19371,7 @@ window.addEventListener("DOMContentLoaded", () => {
   function answer(k,bt){if(!R||R.lock||R.done)return;R.lock=true;var q=R.q,ok=q.o[k]===q.w,dt=(performance.now()-R.qs)/1000,fast=dt<=3,hard=q.t===2;
     clearSkill();var bs=document.querySelectorAll("#bt-q button");Array.prototype.forEach.call(bs,function(x,j){if(q.o[j]===q.w)x.classList.add("ok");});if(!ok&&bt)bt.classList.add("bad");if(k<0)tag("⏱️ Hết giờ!",mePt().x+60,mePt().y-40,900);
     R.seq+=ok?(hard?(fast?"G":"D"):(fast?"F":"C")):"X";
-    var s=R.tw?towerSim(R.seq,R.o):bossSim(R.seq,R.sk,R.h0,R.slv,R.skh,R.xp,R.seed,R.p2),ev=s.ev[s.ev.length-1]||{};R.prev=s;
+    var s=R.tw?towerSim(R.seq,R.o):bossSim(R.seq,R.sk,R.h0,R.slv,R.skh,R.xp,R.seed,R.p2,R.bo),ev=s.ev[s.ev.length-1]||{};R.prev=s;
     var k2=R.tw?1:s.f*R.mult,dmgHit=(ev.hit||0)*k2,dmgUlt=(ev.ult||0)*k2,dmgStar=(ev.star||0)*k2,dmgXp=(ev.xp||0)*k2,dmgBrk=(ev.brk||0)*k2,wait=ok?430:950,chain=[];
     hearts(s.hearts);combo(s.combo,ok);if(s.combo>R.best)R.best=s.combo;
     if(ok){R.okN++;hitFx(dmgHit,fast,ev.po);tone(fast?[988,1318]:[784,988],0.09,"sine",50);
@@ -19303,12 +19382,25 @@ window.addEventListener("DOMContentLoaded", () => {
       if(!chain.length&&R.okN%4===0&&Math.random()<.5)say(pick(SAY.hit));
       if(ev.ult||ev.star||ev.xp)setTimeout(function(){say(pick(SAY.big));},RM?0:900);}
     else{if(ev.block)blockFx();else if(ev.rev)reviveFx();else bossAtk();snd("wrong");say(ev.skf?pick(SAY.fail):(Math.random()<.6?pick(SAY.wrong):""));}
+    bspFx(ev,ok);
     if(R.tw){if(ev.heal){setTimeout(function(){tag("💚 Boss hồi máu!",bossPt().x,bossPt().y-50,1000);},300);}
       if(ev.arm)setTimeout(function(){var bb=$("bt-bhp");if(bb)bb.classList.remove("sh");tag("🛡️💥 PHÁ GIÁP!",bossPt().x,bossPt().y-60,1100);},RM?0:600);
       if(ev.clr){hpSet(0,1);chain.push([function(){floorFx(ev.clr,s);},RM?200:1500]);}else hpSet(s.dealt,s.fhp);}
     else{hpDrop(dmgHit+dmgUlt+dmgStar+dmgXp+dmgBrk);if(R.hp<=R.hpMax*.05&&Math.random()<.3)setTimeout(function(){say(pick(SAY.low));},700);}
     if(chain.length){R.paused=true;var at=250;chain.forEach(function(c){setTimeout(function(){if(R&&!R.done)c[0]();},RM?0:at);at+=RM?150:c[1];});wait=at;}
     setTimeout(function(){if(!R||R.done)return;R.paused=false;R.last=performance.now();if(s.hearts<=0||(R.tw&&s.done)){finish();return;}nextQ();},wait);}
+  /* [v7] hiệu ứng nội tại / tuyệt kỹ riêng của boss trên từng câu */
+  function bspFx(ev,ok){if(!R||R.tw||!ev)return;var p=bossPt(),m=mePt();
+    if(ev.eat){setTimeout(function(){tag("🍖 Thao Thiết nuốt 3 combo!",m.x+60,m.y-60,1300);var cb=$("bt-combo");if(cb){cb.classList.remove("eat");void cb.offsetWidth;cb.classList.add("eat");}combo(R.prev.combo,false);},250);tone([220,165],0.12,"sawtooth",40);}
+    if(ev.blk){tag("🛡️ Thiết Bích đỡ ½!",p.x+50,p.y-p.w*.25,900);tone([1200,900],0.05,"square",30);}
+    if(ev.kz){tag("✨ BẤT HOẠI · 0",p.x,p.y-p.w*.3,900);}
+    if(ev.root){tag("🌿 Rễ trói · combo đứng yên",m.x+60,m.y-50,900);}
+    if(ev.nc&&ok){tag("👄 Đúng câu bị che · ×2!",p.x,p.y-p.w*.3,1000);}
+    if(ev.tide){tag("🐉 Vảy Nghịch · −3 giây",m.x+60,m.y-70,1100);var tb=$("bt-time");if(tb){tb.classList.remove("hurt");void tb.offsetWidth;tb.classList.add("hurt");}}
+    if(ev.burn){setTimeout(function(){tag("🔥 Hỏa Ấn thiêu thêm 1 tim!",m.x+60,m.y-60,1300);flash("radial-gradient(circle,rgba(255,90,20,.55),transparent 70%)",600,1);},200);}
+    if(ev.th){setTimeout(function(){tag("🌊 Nhớ bài! +1 ❤️",m.x+60,m.y-60,1300);burst(["💧","❤️","🫧"],8,m,60,800,20);tone([659,880,1046],0.12,"sine",45);},300);}
+    if(ev.brk&&ev.sp&&R.bi===3){setTimeout(function(){tag("🧯 DẬP LỬA · Đòn ×3!",p.x,p.y-p.w*.35,1300);},200);}
+    if(ev.sp&&(ev.brk||ev.th||ev.skf)){var hs=document.querySelectorAll("#bt-hearts i.burn");Array.prototype.forEach.call(hs,function(x){x.classList.remove("burn");});var bx=$("bt-q");if(bx)bx.classList.remove("bsp","bsp0","bsp1","bsp2","bsp3","bsp4");}}
   function hearts(n){var el=$("bt-hearts");if(!el)return;var h="";for(var i=0;i<Math.max(R.h0,n);i++)h+='<i class="'+(i<n?"":"off")+'">❤️</i>';el.innerHTML=h;}
   function combo(c,ok){var el=$("bt-combo");if(!el)return;el.firstChild.textContent=c;el.classList.remove("pop");void el.offsetWidth;if(ok&&c>1)el.classList.add("pop");pips(c);}
   /* [Boss v5] 🛡️ Khiên Thần: khiên hút sát thương trước; 48 giờ đầu tụt dưới mốc thì bật khiên (server chốt lại khi gửi kết quả) */
@@ -19419,7 +19511,8 @@ window.addEventListener("DOMContentLoaded", () => {
     var h='<div class="cd">';
     if(ok&&r.killed)h+='<div style="font-size:60px">🏆</div><h3>Bạn đã kết liễu '+esc(b.n)+'!</h3>'+(r.gsBroke?'<p>🛡️💥 Phá vỡ Khiên Thần rồi kết liễu luôn — quá đỉnh!</p>':'')+'<div class="big">'+fmtN(dmg)+'</div><p>Cả lớp chiến thắng! Bạn nhận <b>+'+fmtN(r.killRw||0)+' 🎋</b> (đã gồm thưởng kết liễu).</p>'+(r.rv?'<div class="bt-rv"><b>🔥 BOSS PHỤC THÙ XUẤT HIỆN!</b><span>'+esc(nb2.n)+' · '+EL[nb2.e].i+' Hệ '+EL[nb2.e].n+'</span><i>“'+esc(pick(SAY.rv))+'”</i></div>':'');
     else if(ok)h+='<h3>'+(R.prev.hearts<=0?"💔 Hết tim!":"⏱️ Hết lượt!")+'</h3><div class="big">'+fmtN(dmg)+'</div><p>sát thương lên '+esc(b.n)+(r.moved?' <b>Phục Thù</b> (boss cũ vừa bị bạn khác hạ nên đòn của bạn chuyển sang boss mới)':'')+(r.shield?" (boss đang giáp, sát thương ½)":"")+(r.newShield?"<br>🛡️ Boss vừa tụt mốc máu và dựng giáp tới hết hôm nay!":"")
-      +(r.gsOn?"<br>🛡️ Boss vừa bật <b>KHIÊN THẦN BẢN MỆNH</b>! Cả lớp cùng vào phá khiên nhé.":"")+(r.gsBroke?"<br>🛡️💥 Bạn đã <b>PHÁ VỠ Khiên Thần</b>! Boss lộ máu rồi!":(r.gsAbs>0?"<br>🛡️ "+fmtN(r.gsAbs)+" sát thương đánh vào khiên (vẫn tính công cho bạn).":""))+'</p>';
+      +(r.gsOn?"<br>🛡️ Boss vừa bật <b>KHIÊN THẦN BẢN MỆNH</b>! Cả lớp cùng vào phá khiên nhé.":"")+(r.gsBroke?"<br>🛡️💥 Bạn đã <b>PHÁ VỠ Khiên Thần</b>! Boss lộ máu rồi!":(r.gsAbs>0?"<br>🛡️ "+fmtN(r.gsAbs)+" sát thương đánh vào khiên (vẫn tính công cho bạn).":""))
+      +(r.heal>0?"<br>🌳 Thụ Yêu hút nhựa sống từ <b>"+r.wr+" câu sai</b>, hồi <b>"+fmtN(r.heal)+"</b> máu.":"")+'</p>';
     else h+='<h3>😵 Chưa gửi được kết quả</h3><p>'+(r&&r.error==="boss_over"?"Boss vừa bị hạ / phong ấn bởi bạn khác!":"Mạng chập chờn, thử mở lại tab nhé.")+'</p>';
     h+='<div class="gr"><div><b>'+R.okN+'</b><small>Câu đúng</small></div>'+(R.prev.brks?'<div><b>'+R.prev.brks+'</b><small>Phá chiêu</small></div>':'')+'<div><b>'+R.best+'</b><small>Combo cao nhất</small></div><div><b>'+R.prev.ults+'</b><small>Tuyệt chiêu</small></div></div>'
       +'<div class="bts"><button class="bz-btn gh" id="bt-x">Về sảnh</button>'+(ok&&left>0&&d.st==="alive"?'<button class="bz-btn g" id="bt-again">'+(r.killed&&r.rv?'🔥 Đánh Boss Phục Thù':'⚔️ Đánh tiếp')+' ('+left+')</button>':'')+'</div></div>';
